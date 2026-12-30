@@ -1,0 +1,16 @@
+# Build
+bin/
+obj/
+out/
+publish/
+
+# IDEs
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+
+# Ambiente
+*.env
+appsettings.*.local.json

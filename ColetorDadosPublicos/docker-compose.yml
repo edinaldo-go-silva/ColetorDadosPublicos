@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: coletor
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  coletor:
+    build: .
+    depends_on:
+      - db
+    environment:
+      ConnectionStrings__Postgres: "Host=db;Port=5432;Database=coletor;Username=postgres;Password=postgres"
+      Coleta__IntervaloMinutos: "60"
+
+volumes:
+  pgdata:
